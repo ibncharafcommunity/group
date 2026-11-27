@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join / انضم</title>
+<style>
+:root{--black:#0a0710;--purple:#3b1670;--purple-deep:#240b47;--violet:#7c4dcc;--white:#fff;--mist:#f4f0fa;--ink:#1b1230}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Roboto,Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.7}
+h1,h2,h3{line-height:1.2;font-weight:800}
+
+.hero{background:linear-gradient(160deg,var(--black) 35%,var(--purple-deep) 100%);color:var(--white);padding:28px 22px 120px}
+.wrap{max-width:640px;margin:0 auto}
+.lang{display:flex;gap:6px;margin-bottom:44px}
+.lang button{width:auto;margin:0;padding:6px 16px;font-size:.9rem;background:transparent;color:#d9cdf0;border:2px solid #5a3a94;border-radius:999px}
+.lang button.on{background:var(--white);color:var(--purple-deep);border-color:var(--white)}
+.lang button:hover{border-color:var(--white);background:transparent;color:var(--white)}
+.lang button.on:hover{background:var(--white);color:var(--purple-deep)}
+.hero h1{font-size:clamp(2.2rem,9vw,4rem);font-weight:800}
+.hero p{margin-top:18px;max-width:46ch;color:#d9cdf0;font-size:1.05rem}
+
+.card{background:var(--white);border-radius:20px;padding:30px 24px;margin:-72px auto 0;max-width:640px;box-shadow:0 20px 60px rgba(36,11,71,.35);position:relative;border-top:6px solid var(--violet)}
+.card h2{font-size:1.5rem;color:var(--purple);margin-bottom:6px}
+.card .sub{color:#6b5f84;margin-bottom:22px;font-size:.95rem}
+label{display:block;font-weight:700;font-size:.92rem;margin:16px 0 6px}
+.field{position:relative}
+.at{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--violet)}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--mist);border:2px solid transparent;border-radius:12px;padding:13px 14px}
+input.user{padding-left:34px;direction:ltr;text-align:left}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:none;border-color:var(--violet);background:var(--white)}
+.hint{font-size:.82rem;color:#7b6f94;margin-top:5px}
+#send{margin-top:26px;width:100%;font:inherit;font-weight:700;font-size:1.05rem;color:var(--white);background:var(--purple);border:2px solid var(--purple);border-radius:12px;padding:15px;cursor:pointer;transition:background .15s,transform .15s}
+#send:hover{background:var(--black);border-color:var(--black)}
+#send:active{transform:scale(.98)}
+#send:disabled{opacity:.6;cursor:wait}
+.msg{margin-top:18px;padding:14px 16px;border-radius:12px;font-weight:500;display:none}
+.msg.ok{display:block;background:#ece4fb;color:var(--purple-deep)}
+.msg.err{display:block;background:#fde8ec;color:#8a1230}
+.hp{position:absolute;left:-9999px}
+
+.rules{padding:80px 22px 90px}
+.rules h2{font-size:clamp(1.8rem,6vw,2.4rem);color:var(--purple);margin-bottom:28px}
+.block{margin-bottom:34px}
+.block h3{font-size:1.15rem;background:var(--black);color:var(--white);display:inline-block;padding:6px 18px;border-radius:999px;margin-bottom:14px}
+.block ul{list-style:none}
+.block li{padding:12px 16px;border-inline-start:3px solid var(--violet);margin-bottom:8px;background:var(--mist);border-radius:10px}
+
+footer{background:var(--black);color:#a79bc2;text-align:center;padding:26px 22px;font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="lang">
+      <button type="button" data-lang="ar">العربية</button>
+      <button type="button" data-lang="en">English</button>
+    </div>
+    <h1 data-i="title"></h1>
+    <p data-i="intro"></p>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="join">
+    <h2 data-i="formTitle"></h2>
+    <p class="sub" data-i="formSub"></p>
+
+    <form id="form" novalidate>
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+
+      <label for="username" data-i="lUser"></label>
+      <div class="field">
+        <span class="at">@</span>
+        <input class="user" type="text" id="username" name="username" placeholder="username" autocomplete="off" autocapitalize="none" dir="ltr" required>
+      </div>
+      <p class="hint" data-i="hUser"></p>
+
+      <label for="level" data-i="lLevel"></label>
+      <select id="level" name="niveau" required>
+        <option value="" disabled selected data-i="oPick"></option>
+        <option value="1st secondary" data-i="o1"></option>
+        <option value="2nd secondary" data-i="o2"></option>
+        <option value="3rd secondary" data-i="o3"></option>
+        <option value="Bac" data-i="o4"></option>
+      </select>
+
+      <label for="why" data-i="lWhy"></label>
+      <textarea id="why" name="raison" data-ph="phWhy" required></textarea>
+
+      <button type="submit" id="send" data-i="send"></button>
+      <div class="msg" id="msg" role="status"></div>
+    </form>
+  </section>
+
+  <section class="rules" id="rules">
+    <div class="wrap">
+      <h2 data-i="rulesTitle"></h2>
+
+      <div class="block">
+        <h3 data-i="ngl"></h3>
+        <ul>
+          <li data-i="r1"></li>
+          <li data-i="r2"></li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h3 data-i="grp"></h3>
+        <ul>
+          <li data-i="r1"></li>
+          <li data-i="r2"></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer data-i="foot"></footer>
+
+<script>
+/* ===== BADDEL EL LIEN HEDHA (chouf el chra7) ===== */
+const ENDPOINT = "https://formsubmit.co/ajax/PUT-YOUR-RANDOM-ID-HERE";
+
+const T = {
+  ar:{
+    title:"هل تريد الانضمام إلى المجموعة؟",
+    intro:"املأ الاستمارة وسننظر في طلبك. إذا تم قبولك، سنرسل لك رسالة القبول في الخاص على إنستغرام.",
+    formTitle:"طلب الانضمام", formSub:"جميع الحقول إلزامية.",
+    lUser:"اسم المستخدم على إنستغرام", hUser:"اكتبه تمامًا كما هو في إنستغرام حتى نتمكن من إيجادك ومراسلتك.",
+    lLevel:"المستوى الدراسي", oPick:"اختر مستواك", o1:"الأولى ثانوي", o2:"الثانية ثانوي", o3:"الثالثة ثانوي", o4:"البكالوريا",
+    lWhy:"لماذا تريد الانضمام؟", phWhy:"اكتب نبذة عن نفسك وسبب رغبتك في الانضمام...",
+    send:"إرسال الطلب", sending:"جارٍ الإرسال...",
+    rulesTitle:"القواعد", ngl:"قواعد NGL", grp:"قواعد المجموعة",
+    r1:"القاعدة الأولى: ... (ستضاف لاحقًا)", r2:"القاعدة الثانية: ...",
+    foot:"يصلنا طلبك مباشرة، والرد يكون في الخاص على إنستغرام.",
+    eEmpty:"يرجى ملء جميع الحقول.", eUser:"اسم المستخدم غير صالح. يُسمح بالأحرف الإنجليزية والأرقام والنقطة والشرطة السفلية فقط.",
+    ok:"تم إرسال طلبك. انتظر ردنا في الخاص على إنستغرام.", eSend:"حدث خطأ أثناء الإرسال. حاول مرة أخرى بعد قليل."
+  },
+  en:{
+    title:"Want to join the group?",
+    intro:"Fill in the form and we will review your request. If you are accepted, we will send you the acceptance in a private message on Instagram.",
+    formTitle:"Join request", formSub:"All fields are required.",
+    lUser:"Instagram username", hUser:"Type it exactly as it is on Instagram so we can find and message you.",
+    lLevel:"School level", oPick:"Choose your level", o1:"1st year secondary", o2:"2nd year secondary", o3:"3rd year secondary", o4:"Baccalaureate",
+    lWhy:"Why do you want to join?", phWhy:"Tell us a bit about yourself and why you want to join...",
+    send:"Send request", sending:"Sending...",
+    rulesTitle:"Rules", ngl:"NGL rules", grp:"Group rules",
+    r1:"Rule 1: ... (to be added later)", r2:"Rule 2: ...",
+    foot:"Your request reaches us directly, and the answer comes in your private messages on Instagram.",
+    eEmpty:"Please fill in all fields.", eUser:"Invalid username. Only English letters, numbers, dots and underscores are allowed.",
+    ok:"Your request was sent. Wait for our reply in your Instagram private messages.", eSend:"Something went wrong while sending. Please try again in a moment."
+  }
+};
+
+let lang = 'ar';
+try{ const s = localStorage.getItem('lang'); if (s === 'en' || s === 'ar') lang = s; }catch(e){}
+
+const form = document.getElementById('form');
+const msg  = document.getElementById('msg');
+const btn  = document.getElementById('send');
+
+function setLang(l){
+  lang = l;
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i]').forEach(el => { el.textContent = T[l][el.dataset.i]; });
+  document.querySelectorAll('[data-ph]').forEach(el => { el.placeholder = T[l][el.dataset.ph]; });
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
+  msg.className = 'msg';
+  try{ localStorage.setItem('lang', l); }catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+setLang(lang);
+
+function show(type, key){ msg.className = 'msg ' + type; msg.textContent = T[lang][key]; }
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  msg.className = 'msg';
+
+  const username = form.username.value.trim().replace(/^@+/, '');
+  const niveau = form.niveau.value;
+  const raison = form.raison.value.trim();
+
+  if (!username || !niveau || !raison){ show('err','eEmpty'); return; }
+  if (!/^[A-Za-z0-9._]{1,30}$/.test(username)){ show('err','eUser'); return; }
+  if (form._honey.value) return;
+
+  btn.disabled = true;
+  btn.textContent = T[lang].sending;
+
+  try{
+    const res = await fetch(ENDPOINT, {
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify({
+        _subject:'New request: @' + username,
+        _template:'table',
+        _captcha:'false',
+        username:'@' + username,
+        niveau:niveau,
+        raison:raison
+      })
+    });
+    if (!res.ok) throw new Error();
+    form.reset();
+    show('ok','ok');
+  }catch(err){
+    show('err','eSend');
+  }finally{
+    btn.disabled = false;
+    btn.textContent = T[lang].send;
+  }
+});
+</script>
+</body>
+</html>
