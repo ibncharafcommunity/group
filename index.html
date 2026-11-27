@@ -7,7 +7,7 @@
 <style>
 :root{--black:#08050d;--deep:#150a2a;--field:#0d0719;--purple:#4b1d8f;--violet:#8b5cf6;--text:#c4b0ee;--muted:#8f7bbd;--line:#3a1c70}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;background:var(--black)}
+html{scroll-behavior:smooth;background:var(--black);overflow-x:hidden}
 body{font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Roboto,Arial,sans-serif;color:var(--text);background:var(--black);line-height:1.7;min-height:100vh}
 h1,h2,h3{color:#fff;line-height:1.2;font-weight:800}
 
@@ -40,7 +40,7 @@ button:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
 .msg{margin-top:18px;padding:14px 16px;border-radius:12px;font-weight:500;display:none}
 .msg.ok{display:block;background:#241046;border:1px solid var(--violet);color:var(--text)}
 .msg.err{display:block;background:#2a0d1c;border:1px solid #7a2145;color:#ff9ab5}
-.hp{position:absolute;left:-9999px}
+.hp{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;top:0;left:0}
 
 .rules{padding:80px 22px 90px}
 .rules h2{font-size:clamp(1.8rem,6vw,2.4rem);margin-bottom:28px}
@@ -61,67 +61,67 @@ footer{background:#050309;border-top:1px solid #1d0f38;color:var(--muted);text-a
       <button type="button" data-lang="ar">العربية</button>
       <button type="button" data-lang="en">English</button>
     </div>
-    <h1 data-i="title"></h1>
-    <p data-i="intro"></p>
+    <h1 data-i="title">هل تريد الانضمام إلى المجموعة؟</h1>
+    <p data-i="intro">املأ الاستمارة وسننظر في طلبك. إذا تم قبولك، سنرسل لك رسالة القبول في الخاص على إنستغرام.</p>
   </div>
 </header>
 
 <main>
   <section class="card" id="join">
-    <h2 data-i="formTitle"></h2>
-    <p class="sub" data-i="formSub"></p>
+    <h2 data-i="formTitle">طلب الانضمام</h2>
+    <p class="sub" data-i="formSub">جميع الحقول إلزامية.</p>
 
     <form id="form" novalidate>
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
 
-      <label for="username" data-i="lUser"></label>
+      <label for="username" data-i="lUser">اسم المستخدم على إنستغرام</label>
       <div class="field">
         <span class="at">@</span>
         <input class="user" type="text" id="username" name="username" placeholder="username" autocomplete="off" autocapitalize="none" dir="ltr" required>
       </div>
-      <p class="hint" data-i="hUser"></p>
+      <p class="hint" data-i="hUser">اكتبه تمامًا كما هو في إنستغرام حتى نتمكن من إيجادك ومراسلتك.</p>
 
-      <label for="level" data-i="lLevel"></label>
+      <label for="level" data-i="lLevel">المستوى الدراسي</label>
       <select id="level" name="niveau" required>
-        <option value="" disabled selected data-i="oPick"></option>
-        <option value="1st secondary" data-i="o1"></option>
-        <option value="2nd secondary" data-i="o2"></option>
-        <option value="3rd secondary" data-i="o3"></option>
-        <option value="Bac" data-i="o4"></option>
+        <option value="" disabled selected data-i="oPick">اختر مستواك</option>
+        <option value="1st secondary" data-i="o1">الأولى ثانوي</option>
+        <option value="2nd secondary" data-i="o2">الثانية ثانوي</option>
+        <option value="3rd secondary" data-i="o3">الثالثة ثانوي</option>
+        <option value="Bac" data-i="o4">البكالوريا</option>
       </select>
 
-      <label for="why" data-i="lWhy"></label>
-      <textarea id="why" name="raison" data-ph="phWhy" required></textarea>
+      <label for="why" data-i="lWhy">لماذا تريد الانضمام؟</label>
+      <textarea id="why" name="raison" data-ph="phWhy" placeholder="اكتب نبذة عن نفسك وسبب رغبتك في الانضمام..." required></textarea>
 
-      <button type="submit" id="send" data-i="send"></button>
+      <button type="submit" id="send" data-i="send">إرسال الطلب</button>
       <div class="msg" id="msg" role="status"></div>
     </form>
   </section>
 
   <section class="rules" id="rules">
     <div class="wrap">
-      <h2 data-i="rulesTitle"></h2>
+      <h2 data-i="rulesTitle">القواعد</h2>
 
       <div class="block">
-        <h3 data-i="ngl"></h3>
+        <h3 data-i="ngl">قواعد NGL</h3>
         <ul>
-          <li data-i="r1"></li>
-          <li data-i="r2"></li>
+          <li data-i="r1">القاعدة الأولى: ... (ستضاف لاحقًا)</li>
+          <li data-i="r2">القاعدة الثانية: ...</li>
         </ul>
       </div>
 
       <div class="block">
-        <h3 data-i="grp"></h3>
+        <h3 data-i="grp">قواعد المجموعة</h3>
         <ul>
-          <li data-i="r1"></li>
-          <li data-i="r2"></li>
+          <li data-i="r1">القاعدة الأولى: ... (ستضاف لاحقًا)</li>
+          <li data-i="r2">القاعدة الثانية: ...</li>
         </ul>
       </div>
     </div>
   </section>
 </main>
 
-<footer data-i="foot"></footer>
+<footer data-i="foot">يصلنا طلبك مباشرة، والرد يكون في الخاص على إنستغرام.</footer>
 
 <script>
 /* ===== BADDEL EL LIEN HEDHA (chouf el chra7) ===== */
