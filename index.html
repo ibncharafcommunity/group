@@ -11,7 +11,7 @@ html{scroll-behavior:smooth;background:var(--black);overflow-x:hidden}
 body{font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Roboto,Arial,sans-serif;color:var(--text);background:var(--black);line-height:1.7;min-height:100vh}
 h1,h2,h3{color:#fff;line-height:1.2;font-weight:800}
 
-.hero{background:radial-gradient(120% 90% at 50% 0%,#2f1165 0%,var(--black) 68%);padding:28px 22px 80px;text-align:center}
+.hero{background:radial-gradient(120% 90% at 50% 0%,#2f1165 0%,var(--black) 68%);padding:28px 22px 40px;text-align:center}
 .wrap{max-width:640px;margin:0 auto}
 .lang{display:flex;gap:8px;justify-content:center;margin-bottom:48px}
 .lang button{width:auto;margin:0;padding:6px 18px;font:inherit;font-size:.9rem;font-weight:600;background:transparent;color:var(--text);border:2px solid var(--line);border-radius:999px;cursor:pointer}
@@ -19,7 +19,7 @@ h1,h2,h3{color:#fff;line-height:1.2;font-weight:800}
 .hero h1{font-size:clamp(2.2rem,9vw,4rem)}
 .hero p{margin:18px auto 0;max-width:46ch;color:var(--text);font-size:1.05rem}
 
-.card{background:var(--deep);border:1px solid var(--line);border-radius:20px;padding:30px 24px;margin:-36px auto 0;max-width:640px;position:relative;box-shadow:0 0 70px rgba(139,92,246,.2)}
+.card{background:var(--deep);border:1px solid var(--line);border-radius:20px;padding:30px 24px;margin:0 auto;width:calc(100% - 32px);max-width:640px;position:relative;box-shadow:0 0 70px rgba(139,92,246,.2)}
 .card h2{font-size:1.5rem;margin-bottom:6px}
 .card .sub{color:var(--muted);margin-bottom:22px;font-size:.95rem}
 label{display:block;font-weight:700;font-size:.92rem;margin:16px 0 6px;color:var(--text)}
@@ -42,12 +42,14 @@ button:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
 .msg.err{display:block;background:#2a0d1c;border:1px solid #7a2145;color:#ff9ab5}
 .hp{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;top:0;left:0}
 
-.rules{padding:80px 22px 90px}
+.rules{padding:48px 22px 24px}
+.rules.pre{padding-top:20px}
+.rules.post{padding-top:64px;padding-bottom:90px}
 .rules h2{font-size:clamp(1.8rem,6vw,2.4rem);margin-bottom:28px}
 .block{margin-bottom:34px}
 .block h3{font-size:1.1rem;background:var(--purple);display:inline-block;padding:6px 18px;border-radius:999px;margin-bottom:14px}
-.block ul{list-style:none}
-.block li{padding:12px 16px;border-inline-start:3px solid var(--violet);margin-bottom:8px;background:var(--deep);border-radius:10px;color:var(--text)}
+.rules ul{list-style:none}
+.rules li{padding:12px 16px;border-inline-start:3px solid var(--violet);margin-bottom:8px;background:var(--deep);border-radius:10px;color:var(--text)}
 
 footer{background:#050309;border-top:1px solid #1d0f38;color:var(--muted);text-align:center;padding:26px 22px;font-size:.9rem}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -67,6 +69,16 @@ footer{background:#050309;border-top:1px solid #1d0f38;color:var(--muted);text-a
 </header>
 
 <main>
+  <section class="rules pre" id="rules">
+    <div class="wrap">
+      <h2 data-i="preTitle">قواعد المجموعة قبل الانضمام</h2>
+      <ul>
+        <li data-i="r1">يجب أن تكون متابعًا لحساب ibn charaf community.</li>
+        <li data-i="r2">يجب أن تكون تدرس في معهد ابن شرف ببن قردان.</li>
+      </ul>
+    </div>
+  </section>
+
   <section class="card" id="join">
     <h2 data-i="formTitle">طلب الانضمام</h2>
     <p class="sub" data-i="formSub">جميع الحقول إلزامية.</p>
@@ -90,6 +102,11 @@ footer{background:#050309;border-top:1px solid #1d0f38;color:var(--muted);text-a
         <option value="Bac" data-i="o4">البكالوريا</option>
       </select>
 
+      <div id="subWrap" hidden>
+        <label for="sub" id="subLabel"></label>
+        <select id="sub" name="sub"></select>
+      </div>
+
       <label for="why" data-i="lWhy">لماذا تريد الانضمام؟</label>
       <textarea id="why" name="raison" data-ph="phWhy" placeholder="اكتب نبذة عن نفسك وسبب رغبتك في الانضمام..." required></textarea>
 
@@ -98,25 +115,13 @@ footer{background:#050309;border-top:1px solid #1d0f38;color:var(--muted);text-a
     </form>
   </section>
 
-  <section class="rules" id="rules">
+  <section class="rules post" id="after">
     <div class="wrap">
-      <h2 data-i="rulesTitle">القواعد</h2>
-
-      <div class="block">
-        <h3 data-i="ngl">قواعد NGL</h3>
-        <ul>
-          <li data-i="r1">القاعدة الأولى: ... (ستضاف لاحقًا)</li>
-          <li data-i="r2">القاعدة الثانية: ...</li>
-        </ul>
-      </div>
-
-      <div class="block">
-        <h3 data-i="grp">قواعد المجموعة</h3>
-        <ul>
-          <li data-i="r1">القاعدة الأولى: ... (ستضاف لاحقًا)</li>
-          <li data-i="r2">القاعدة الثانية: ...</li>
-        </ul>
-      </div>
+      <h2 data-i="postTitle">قواعد المجموعة بعد الانضمام</h2>
+      <ul>
+        <!-- zid el rules el jdida hna: <li>...</li> -->
+        <li data-i="soon">ستضاف قريبًا.</li>
+      </ul>
     </div>
   </section>
 </main>
@@ -124,8 +129,8 @@ footer{background:#050309;border-top:1px solid #1d0f38;color:var(--muted);text-a
 <footer data-i="foot">يصلنا طلبك مباشرة، والرد يكون في الخاص على إنستغرام.</footer>
 
 <script>
-/* ===== BADDEL EL LIEN HEDHA (chouf el chra7) ===== */
-const ENDPOINT = "https://formsubmit.co/ajax/PUT-YOUR-RANDOM-ID-HERE";
+/* ===== HOT EL KEY HNA (chouf el chra7) ===== */
+const ACCESS_KEY = "6440a33f-4114-4da6-9219-0325995c2c5e";
 
 const T = {
   ar:{
@@ -136,10 +141,10 @@ const T = {
     lLevel:"المستوى الدراسي", oPick:"اختر مستواك", o1:"الأولى ثانوي", o2:"الثانية ثانوي", o3:"الثالثة ثانوي", o4:"البكالوريا",
     lWhy:"لماذا تريد الانضمام؟", phWhy:"اكتب نبذة عن نفسك وسبب رغبتك في الانضمام...",
     send:"إرسال الطلب", sending:"جارٍ الإرسال...",
-    rulesTitle:"القواعد", ngl:"قواعد NGL", grp:"قواعد المجموعة",
-    r1:"القاعدة الأولى: ... (ستضاف لاحقًا)", r2:"القاعدة الثانية: ...",
+    preTitle:"قواعد المجموعة قبل الانضمام", postTitle:"قواعد المجموعة بعد الانضمام", soon:"ستضاف قريبًا.",
+    r1:"يجب أن تكون متابعًا لحساب ibn charaf community.", r2:"يجب أن تكون تدرس في معهد ابن شرف ببن قردان.",
     foot:"يصلنا طلبك مباشرة، والرد يكون في الخاص على إنستغرام.",
-    eEmpty:"يرجى ملء جميع الحقول.", eUser:"اسم المستخدم غير صالح. يُسمح بالأحرف الإنجليزية والأرقام والنقطة والشرطة السفلية فقط.",
+    eEmpty:"يرجى ملء جميع الحقول.", lClass:"رقم القسم", lSection:"الشعبة", pClass:"اختر رقم قسمك", pSection:"اختر شعبتك", eUser:"اسم المستخدم غير صالح. يُسمح بالأحرف الإنجليزية والأرقام والنقطة والشرطة السفلية فقط.",
     ok:"تم إرسال طلبك. انتظر ردنا في الخاص على إنستغرام.", eSend:"حدث خطأ أثناء الإرسال. حاول مرة أخرى بعد قليل."
   },
   en:{
@@ -150,10 +155,10 @@ const T = {
     lLevel:"School level", oPick:"Choose your level", o1:"1st year secondary", o2:"2nd year secondary", o3:"3rd year secondary", o4:"Baccalaureate",
     lWhy:"Why do you want to join?", phWhy:"Tell us a bit about yourself and why you want to join...",
     send:"Send request", sending:"Sending...",
-    rulesTitle:"Rules", ngl:"NGL rules", grp:"Group rules",
-    r1:"Rule 1: ... (to be added later)", r2:"Rule 2: ...",
+    preTitle:"Group rules before joining", postTitle:"Group rules after joining", soon:"Coming soon.",
+    r1:"You must follow the account ibn charaf community.", r2:"You must be studying at Lycée Ibn Charaf, Ben Guerdane.",
     foot:"Your request reaches us directly, and the answer comes in your private messages on Instagram.",
-    eEmpty:"Please fill in all fields.", eUser:"Invalid username. Only English letters, numbers, dots and underscores are allowed.",
+    eEmpty:"Please fill in all fields.", lClass:"Class number", lSection:"Section", pClass:"Choose your class number", pSection:"Choose your section", eUser:"Invalid username. Only English letters, numbers, dots and underscores are allowed.",
     ok:"Your request was sent. Wait for our reply in your Instagram private messages.", eSend:"Something went wrong while sending. Please try again in a moment."
   }
 };
@@ -164,6 +169,36 @@ try{ const s = localStorage.getItem('lang'); if (s === 'en' || s === 'ar') lang 
 const form = document.getElementById('form');
 const msg  = document.getElementById('msg');
 const btn  = document.getElementById('send');
+const subWrap = document.getElementById('subWrap');
+const subSel  = document.getElementById('sub');
+const subLabel = document.getElementById('subLabel');
+const SECTIONS = ['Informatique','Economie','Lettres','Sciences'];
+let subGroup = '';
+
+function buildSub(){
+  const lvl = form.niveau.value;
+  if (!lvl){ subWrap.hidden = true; subSel.innerHTML = ''; subGroup = ''; return; }
+  const first = lvl === '1st secondary';
+  const group = first ? 'class' : 'section';
+  const keep = (group === subGroup) ? subSel.value : '';
+  subGroup = group;
+  subWrap.hidden = false;
+  subLabel.textContent = first ? T[lang].lClass : T[lang].lSection;
+  subSel.innerHTML = '';
+  const ph = document.createElement('option');
+  ph.value = ''; ph.disabled = true; ph.selected = true;
+  ph.textContent = first ? T[lang].pClass : T[lang].pSection;
+  subSel.appendChild(ph);
+  const items = first ? [1,2,3,4,5,6].map(n => [String(n), String(n)])
+                      : SECTIONS.map(x => [x, x]);
+  items.forEach(it => {
+    const o = document.createElement('option');
+    o.value = it[0]; o.textContent = it[1];
+    subSel.appendChild(o);
+  });
+  if (keep) subSel.value = keep;
+}
+form.niveau.addEventListener('change', buildSub);
 
 function setLang(l){
   lang = l;
@@ -173,6 +208,7 @@ function setLang(l){
   document.querySelectorAll('[data-ph]').forEach(el => { el.placeholder = T[l][el.dataset.ph]; });
   document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
   msg.className = 'msg';
+  buildSub();
   try{ localStorage.setItem('lang', l); }catch(e){}
 }
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
@@ -185,39 +221,3 @@ form.addEventListener('submit', async (e) => {
   msg.className = 'msg';
 
   const username = form.username.value.trim().replace(/^@+/, '');
-  const niveau = form.niveau.value;
-  const raison = form.raison.value.trim();
-
-  if (!username || !niveau || !raison){ show('err','eEmpty'); return; }
-  if (!/^[A-Za-z0-9._]{1,30}$/.test(username)){ show('err','eUser'); return; }
-  if (form._honey.value) return;
-
-  btn.disabled = true;
-  btn.textContent = T[lang].sending;
-
-  try{
-    const res = await fetch(ENDPOINT, {
-      method:'POST',
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body: JSON.stringify({
-        _subject:'New request: @' + username,
-        _template:'table',
-        _captcha:'false',
-        username:'@' + username,
-        niveau:niveau,
-        raison:raison
-      })
-    });
-    if (!res.ok) throw new Error();
-    form.reset();
-    show('ok','ok');
-  }catch(err){
-    show('err','eSend');
-  }finally{
-    btn.disabled = false;
-    btn.textContent = T[lang].send;
-  }
-});
-</script>
-</body>
-</html>
